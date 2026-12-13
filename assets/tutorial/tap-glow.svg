@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="106.145" height="106.145" viewBox="0 0 106.145 106.145" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 427318231">
+<g id="Tap Ripple" opacity="0.56" filter="url(#filter0_f_0_411)">
+<circle cx="53.0727" cy="53.0727" r="32.8545" fill="#00E2F2"/>
+</g>
+<g id="Tap Ripple_2">
+<circle cx="53.0727" cy="53.0729" r="17.6909" fill="#00E2F2" fill-opacity="0.56"/>
+<circle cx="53.0727" cy="53.0729" r="16.4273" stroke-width="2.52727" stroke="#00E2F2" stroke-opacity="0.9"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_411" x="0" y="0" width="106.145" height="106.145" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10.1091" result="effect1_foregroundBlur_0_411"/>
+</filter>
+</defs>
+</svg>
