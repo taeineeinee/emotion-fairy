@@ -228,6 +228,33 @@
   }
   camBtn.addEventListener('click', e => { e.stopPropagation(); camStream ? camOff() : camOn(); });
 
+  /* ---------- full screen (hides the browser bars where the browser allows it) ---------- */
+  const root = document.documentElement;
+  const fsEnabled = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone;
+  if (fsEnabled && !standalone) {
+    const fsBtn = document.createElement('button');
+    fsBtn.id = 'fs-btn';
+    fsBtn.setAttribute('aria-label', '전체화면 켜기/끄기');
+    fsBtn.setAttribute('aria-pressed', 'false');
+    fsBtn.innerHTML = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fbfbfb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/><path class="fs-out" d="M9 4v3.5A1.5 1.5 0 0 1 7.5 9H4M20 9h-3.5A1.5 1.5 0 0 1 15 7.5V4M15 20v-3.5a1.5 1.5 0 0 1 1.5-1.5H20M4 15h3.5A1.5 1.5 0 0 1 9 16.5V20"/></svg>`;
+    stage.appendChild(fsBtn);
+    const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const sync = () => { fsBtn.setAttribute('aria-pressed', String(isFs())); setTimeout(fit, 50); };
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    fsBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      try {
+        if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else {
+          const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+          if (p && p.catch) p.catch(() => toast('이 브라우저에서는 전체화면을 쓸 수 없어요'));
+        }
+      } catch (_) { toast('이 브라우저에서는 전체화면을 쓸 수 없어요'); }
+    });
+  }
+
   window.__app = { go, openOverlay, closeTop };
   const start = location.hash.slice(1);
   go(screens[start] ? start : 'home1', false);
